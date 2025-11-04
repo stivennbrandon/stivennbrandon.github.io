@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Química Orgánica</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0c0c0c;
+    color: #e6e6e6;
+    line-height: 1.8;
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(15,15,15,0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem 0;
+    z-index: 100;
+  }
+  nav a {
+    text-decoration: none;
+    color: #ccc;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  nav a:hover {
+    color: #d4af37; /* dorado suave */
+  }
+
+  /* --- PORTADA --- */
+  header {
+    background: url('https://cdn.pixabay.com/photo/2015/07/08/10/27/naphthaleneacetic-835811_640.png') center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 13rem 2rem 9rem;
+    position: relative;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+  }
+  header h1 {
+    position: relative;
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    color: #d4af37;
+    letter-spacing: 1px;
+    z-index: 1;
+  }
+  header p {
+    position: relative;
+    font-size: 1.3rem;
+    color: #e0e0e0;
+    z-index: 1;
+  }
+
+  /* --- SECCIONES --- */
+  section {
+    max-width: 950px;
+    margin: auto;
+    padding: 6rem 2rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+  }
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: #d4af37;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  section h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 70px;
+    height: 2px;
+    background: #d4af37;
+  }
+  section p {
+    margin-bottom: 1.2rem;
+    text-align: justify;
+    color: #ccc;
+  }
+
+  /* --- IMÁGENES Y CITAS --- */
+  .img-full {
+    width: 100%;
+    border-radius: 10px;
+    margin: 2rem 0;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  }
+  .quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: #d4af37;
+    background: rgba(255,255,255,0.05);
+    padding: 1.5rem 2rem;
+    border-left: 3px solid #d4af37;
+    margin: 2.5rem 0;
+    font-style: italic;
+  }
+
+  /* --- PIE DE PÁGINA --- */
+  footer {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: #111;
+    color: #aaa;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* --- EFECTO DE FONDO SUAVE --- */
+  .bg-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,0.08), transparent 70%);
+    filter: blur(90px);
+    z-index: -1;
+    animation: float 12s ease-in-out infinite alternate;
+  }
+  .bg-glow:nth-child(1) { top: 10%; left: 15%; }
+  .bg-glow:nth-child(2) { bottom: 15%; right: 10%; animation-delay: 2s; }
+
+  @keyframes float {
+    0% { transform: translateY(0) translateX(0); }
+    100% { transform: translateY(-60px) translateX(40px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-glow"></div>
+
+<nav>
+  <a href="#intro">Inicio</a>
+  <a href="#conceptos">Conceptos</a>
+  <a href="#impacto">Impacto</a>
+  <a href="#objetivo">Objetivo</a>
+  <a href="#preguntar">Preguntar</a>
+  <a href="#historia">Historia</a>
+  <a href="#experimentacion">Experimentos</a>
+  
+</nav>
+
+<header>
+  <h1>Química Orgánica</h1>
+  <p>El arte invisible detrás de la vida y la materia</p>
+  <p>Autor: Brandon Stiven Gil 10-2</p>
+</header>
+
+<section id="intro">
+  <h2>Introducción</h2>
+  <p>La química orgánica no solo es una rama de la ciencia: es la clave para entender cómo la materia se organiza, reacciona y se transforma. Cada célula, cada molécula que compone nuestro cuerpo, obedece a las leyes del carbono.</p>
+  <p>Este especial digital explora la historia, los conceptos fundamentales y el impacto de esta disciplina, revelando cómo lo que ocurre en un laboratorio también transforma el mundo.</p>
+  <div class="quote">“El carbono es el lenguaje secreto de la vida.”</div>
+</section>
+
+<section id="conceptos">
+  <h2>Conceptos Fundamentales</h2>
+  <img class="img-full" src="https://cdn.pixabay.com/photo/2017/10/22/00/10/chemical-formula-2876280_1280.png" alt="Laboratorio">
+  <p>La química orgánica se centra en el estudio de los compuestos del carbono, un elemento capaz de formar cadenas infinitas y estructuras tridimensionales complejas. Estas propiedades lo convierten en el eje de la biología y la industria moderna.</p>
+  <p>Entre los grupos más importantes están los hidrocarburos, alcoholes, aldehídos, ácidos carboxílicos y polímeros. Cada uno con sus propias reacciones, usos y propiedades.</p>
+  <p>Comprender cómo se forman y transforman estos compuestos nos permite crear desde medicamentos hasta materiales resistentes, perfumes o biocombustibles.</p>
+</section>
+
+<section id="impacto">
+  <h2>¿Cómo impactan los compuestos orgánicos en nuestra vida diaria y qué beneficios o riesgos presentan para la sociedad y el medio ambiente?</h2>
+
+  <p>Los compuestos orgánicos están presentes en prácticamente todo lo que utilizamos: alimentos, medicamentos, cosméticos, plásticos, combustibles y productos de limpieza. Su versatilidad y capacidad de formar estructuras complejas hacen posible la existencia de fármacos que salvan vidas, materiales ligeros que facilitan el transporte y procesos industriales eficientes que sostienen economías enteras.</p>
+
+  <h3>Beneficios principales</h3>
+  <p><strong>La salud:</strong> Muchos medicamentos, vitaminas y agentes terapéuticos son compuestos orgánicos diseñados para interactuar con moléculas biológicas y corregir funciones alteradas. La investigación orgánica permite desarrollar antibióticos, antivirales, analgésicos y tratamientos específicos para enfermedades complejas.</p>
+
+  <p><strong>Los alimentos:</strong> En la industria alimentaria, los compuestos orgánicos incluyen conservantes, aromas y aditivos que prolongan la vida útil y mejoran la seguridad de los productos. Además, la química orgánica permite desarrollar fertilizantes y pesticidas que incrementan la productividad agrícola.</p>
+
+  <p><strong>La tecnología y los materiales:</strong> Polímeros y plásticos (derivados de compuestos orgánicos) han transformado la industria: empaques ligeros, fibras sintéticas, resinas y componentes electrónicos dependen de la química orgánica para ofrecer propiedades específicas (flexibilidad, resistencia, aislamiento).</p>
+
+  <h3>Riesgos y efectos ambientales</h3>
+  <p>A pesar de sus beneficios, el uso de compuestos orgánicos también plantea problemas importantes. Muchos plásticos son persistentes y tardan décadas o siglos en degradarse, acumulándose en ecosistemas y afectando la fauna. Algunos compuestos orgánicos volátiles (solventes, disolventes industriales) pueden contaminar el aire y afectar la salud humana mediante inhalación o exposición crónica.</p>
+
+  <p>Además, la bioacumulación de ciertos contaminantes orgánicos (pesticidas, derivados industriales) puede concentrarse en cadenas alimentarias, impactando especies y generando riesgos para la salud humana. Por ello, hoy se promueve la química verde: diseñar procesos y moléculas que reduzcan residuos, sean biodegradables o se obtengan de fuentes renovables.</p>
+
+  <h3>Balance y futuro</h3>
+  <p>El desafío actual es potenciar los beneficios minimizando los daños: innovar en materiales reciclables, desarrollar fármacos más selectivos y biodegradables, y regular el uso de compuestos peligrosos. La educación y la investigación responsable son claves para que la química orgánica siga aportando progreso sin sacrificar la salud del planeta.</p>
+</section>
+
+<section id="objetivo">
+  <h2>Objetivo del Proyecto</h2>
+
+  <h3>Objetivo general</h3>
+  <p>Analizar los compuestos de la química orgánica y su impacto en la vida cotidiana, con énfasis en la salud humana y el medio ambiente, para fomentar una comprensión crítica y responsable de su uso y manejo.</p>
+
+  <h3>Objetivos específicos</h3>
+  <ul style="list-style: disc; padding-left: 1.5rem;">
+    <li>Identificar los grupos funcionales más importantes de la química orgánica y relacionarlos con productos de uso cotidiano.</li>
+    <li>Reconocer ejemplos reales de compuestos orgánicos en alimentos, medicamentos, plásticos y combustibles.</li>
+    <li>Evaluar los beneficios y riesgos asociados al uso de dichos compuestos, incluyendo aspectos de sostenibilidad y salud pública.</li>
+    <li>Diseñar y ejecutar experimentos sencillos que permitan demostrar conceptos básicos de solubilidad y polaridad.</li>
+    <li>Promover prácticas de consumo y disposición responsable, fomentando alternativas más verdes cuando sea posible.</li>
+  </ul>
+
+  <p>Con estos objetivos se busca no solo transmitir conocimientos teóricos, sino desarrollar en los estudiantes habilidades prácticas, pensamiento crítico y una actitud responsable frente a la ciencia y la tecnología.</p>
+</section>
+
+
+
+<section id="preguntar">
+  <h2>Preguntar</h2>
+
+  <h3>¿Qué pasaría si no existieran los compuestos orgánicos?</h3>
+  <p>Si los compuestos orgánicos no existieran, la vida tal como la conocemos sería imposible. Las biomoléculas esenciales (proteínas, carbohidratos, lípidos, ácidos nucleicos) son todas compuestos orgánicos basados en carbono. Sin ellas no habría células, tejidos ni procesos metabólicos; por tanto, no existirían plantas, animales ni los sistemas biológicos que sustentan los ecosistemas y la civilización humana.</p>
+
+  <h3>¿Cuál es la diferencia entre un hidrocarburo y un carbohidrato?</h3>
+  <p>Los <strong>hidrocarburos</strong> son compuestos formados únicamente por carbono e hidrógeno. Suelen ser no polares y se usan principalmente como combustibles (gasolina, gasóleo) o como materia prima para plásticos y solventes. En cambio, los <strong>carbohidratos</strong> (azúcares, almidones) contienen carbono, hidrógeno y oxígeno, y suelen ser polares y solubles en agua; son la principal fuente de energía para los organismos vivos y participan en funciones estructurales y de señalización biológica.</p>
+
+  <h3>¿Por qué los plásticos, siendo tan útiles, también generan problemas ambientales?</h3>
+  <p>Los plásticos proporcionan ventajas claras: son ligeros, resistentes y económicos. Sin embargo, muchos plásticos están hechos de polímeros derivados del petróleo que no son biodegradables. Su producción masiva y el uso de artículos de un solo uso provocan acumulación de residuos en suelos, ríos y océanos. Además, durante su degradación parcial pueden liberar microplásticos y sustancias tóxicas que afectan la fauna y la salud humana. La solución pasa por reducir el consumo innecesario, mejorar el reciclaje, y promover materiales alternativos y bioplásticos que se degraden de forma segura.</p>
+</section>
+
+
+<section id="historia">
+  <h2>Historia de la Química Orgánica</h2>
+  <p>La historia de la química orgánica es, en gran parte, la historia de cómo el ser humano logró descifrar el lenguaje de la vida. Desde los primeros alquimistas hasta los científicos modernos, el estudio de las sustancias derivadas de los seres vivos ha sido una de las mayores aventuras del conocimiento.</p>
+
+  <p>Durante siglos, se creyó que los compuestos orgánicos poseían una <strong>“fuerza vital”</strong> exclusiva de los organismos vivos. Esta idea, conocida como <em>vitalismo</em>, sostenía que ningún químico podría crear artificialmente una sustancia orgánica en el laboratorio. Sin embargo, esta creencia empezó a tambalearse con el avance de la ciencia experimental.</p>
+
+  <img class="img-full" src="https://cdn.pixabay.com/photo/2017/10/22/00/10/chemical-formula-2876280_1280.png" alt="Fórmulas químicas históricas">
+
+  <p>En 1828, el alemán <strong>Friedrich Wöhler</strong> cambió el rumbo de la historia al sintetizar <strong>urea</strong> —un compuesto biológico presente en la orina— a partir de <em>cianato de amonio</em>, una sustancia inorgánica. Con ese experimento, demostró que las sustancias “orgánicas” podían producirse sin la intervención de la vida. Así nació la <strong>química orgánica moderna</strong>.</p>
+
+  <p>Este hallazgo inspiró a toda una generación de científicos. En las décadas siguientes, investigadores como <strong>August Kekulé</strong> y <strong>Archibald Couper</strong> propusieron la <strong>teoría estructural del carbono</strong>, descubriendo que este elemento tiene la capacidad de formar cuatro enlaces estables, permitiendo cadenas y estructuras complejas. Gracias a ellos se comprendió la naturaleza del <strong>benceno</strong> y de miles de compuestos derivados.</p>
+
+  <p>Con el desarrollo de nuevas técnicas en el siglo XIX, la química orgánica comenzó a tener aplicaciones prácticas: <strong>colorantes sintéticos</strong>, <strong>anestésicos</strong> y <strong>fertilizantes</strong> revolucionaron la industria. Los laboratorios se convirtieron en fábricas de innovación, donde la imaginación humana empezó a imitar a la naturaleza.</p>
+
+  <img class="img-full" src="https://upload.wikimedia.org/wikipedia/commons/3/33/Cyclobutene-3D-balls.png" alt="Modelo molecular antiguo">
+
+  <p>El siglo XX marcó un salto gigantesco. Con el descubrimiento del <strong>plástico</strong>, la <strong>química del petróleo</strong> y la <strong>farmacología moderna</strong>, la química orgánica se consolidó como el motor de la civilización industrial. Las moléculas orgánicas se convirtieron en medicinas, tejidos, combustibles, cosméticos y materiales que cambiaron la forma de vivir del ser humano.</p>
+
+  <p>Más tarde, con la llegada de la <strong>bioquímica</strong> y la <strong>biología molecular</strong>, esta disciplina se adentró en el mundo del ADN, las proteínas y los procesos vitales. La línea entre lo natural y lo artificial comenzó a desdibujarse: los laboratorios ya no solo imitaban la vida, sino que podían modificarla.</p>
+
+  <img class="img-full" src="https://cdn.pixabay.com/photo/2015/07/08/10/27/naphthaleneacetic-835811_640.png" alt="Molécula orgánica moderna">
+
+  <p>Hoy, la química orgánica se encuentra en una nueva era: la de la <strong>química verde</strong> y la <strong>nanotecnología</strong>. Su objetivo ya no es solo crear, sino hacerlo de manera sostenible, respetando el equilibrio del planeta. Desde los <strong>bioplásticos</strong> hasta los <strong>medicamentos inteligentes</strong>, esta ciencia sigue siendo una de las más influyentes del siglo XXI.</p>
+
+  <p>Lo que comenzó con una simple reacción en un laboratorio en 1828 se ha convertido en la base de todo lo que nos rodea: la energía, los alimentos, la salud, la tecnología y, en última instancia, la vida misma.</p>
+
+  <div class="quote">“La historia de la química orgánica es la historia de cómo aprendimos a imitar la vida… y a entenderla desde sus cimientos.”</div>
+</section>
+
+
+<section id="experimentacion">
+  <h2>Experimentación e Investigación</h2>
+  <p>Identificación de grasas y aceites en alimentos con pruebas de solubilidad.</p>
+
+  <div class="quote">“Explorar la química orgánica es entender cómo lo invisible da forma a lo visible.”</div>
+
+  <h3 style="color:#d4af37; margin-top:2rem;">Objetivo</h3>
+  <p>Observar el comportamiento de las grasas y aceites al mezclarse con distintos disolventes, comprendiendo su solubilidad y la naturaleza química de los compuestos orgánicos presentes en los alimentos.</p>
+
+  <h3 style="color:#d4af37; margin-top:2rem;">Materiales</h3>
+  <ul style="list-style: disc; padding-left: 2rem; color:#ccc;">
+    <li>Pequeñas muestras de alimentos (por ejemplo: aceite, mantequilla o zanahoria).</li>
+    <li>Agua.</li>
+    <li>Alcohol (etanol o alcohol doméstico).</li>
+    <li>Dos vasos o recipientes transparentes.</li>
+    <li>Cucharita o palito para mezclar.</li>
+    <li>Etiquetas o marcadores para identificar los recipientes.</li>
+  </ul>
+
+  <img class="img-full" src="https://cdn.pixabay.com/photo/2015/07/08/10/27/naphthaleneacetic-835811_640.png" alt="Moléculas orgánicas">
+
+  <h3 style="color:#d4af37; margin-top:2rem;">Procedimiento</h3>
+  <ol style="padding-left: 2rem; color:#ccc; line-height:1.8;">
+    <li>Coloca una pequeña cantidad de cada alimento en dos recipientes diferentes.</li>
+    <li>En el primero, agrega un poco de agua y mezcla suavemente. Observa si el alimento se disuelve o flota.</li>
+    <li>En el segundo recipiente, añade alcohol y mezcla de nuevo.</li>
+    <li>Compara los resultados observados en ambos casos y anota tus conclusiones.</li>
+  </ol>
+
+  <h3 style="color:#d4af37; margin-top:2rem;">Conclusión</h3>
+  <p>Las grasas y aceites no se disuelven en agua debido a su naturaleza no polar, pero pueden disolverse parcialmente en alcohol, que posee una estructura intermedia entre compuestos polares y no polares. Este experimento demuestra la relación entre estructura molecular y solubilidad, uno de los pilares de la química orgánica.</p>
+
+  <img class="img-full" src="https://upload.wikimedia.org/wikipedia/commons/3/33/Cyclobutene-3D-balls.png" alt="Estructura molecular 3D">
+</section>
+
+
+<footer>
+  Revista Digital – Química Orgánica © 2025 | Diseño editorial oscuro por ChatGPT
+</footer>
+
+<script>
+  const sections = document.querySelectorAll("section");
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("visible");
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>

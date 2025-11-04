@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Revista | Biotecnología — Ciencia Futurista</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-900: #050608;
+    --bg-800: #0a0c0f;
+    --panel: rgba(10,12,14,0.6);
+    --glass: rgba(255,255,255,0.03);
+    --neon: #00f5a0; /* verde-neón */
+    --cy: #00e5ff; /* cian */
+    --muted: #b9c1c8;
+    --card-radius: 14px;
+    --maxw: 1100px;
+  }
+
+  /* Reset & base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background: linear-gradient(180deg,var(--bg-900) 0%, var(--bg-800) 100%);
+    color:#e6eef3;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* ---------- NAV / HERO ---------- */
+  .nav {
+    position:fixed;
+    left:50%;
+    top:18px;
+    transform:translateX(-50%);
+    z-index:1200;
+    display:flex;
+    gap:18px;
+    padding:10px 20px;
+    background: linear-gradient(180deg, rgba(10,12,14,0.45), rgba(10,12,14,0.25));
+    border-radius:40px;
+    border:1px solid rgba(0,245,160,0.08);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+  }
+  .nav a{
+    color:var(--muted);
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.95rem;
+    padding:6px 8px;
+    transition: color .22s, transform .18s;
+  }
+  .nav a:hover{ color:var(--neon); transform:translateY(-2px); }
+
+  header.hero{
+    min-height:56vh;
+    display:grid;
+    place-items:center;
+    padding:48px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* hero background subtle DNA-pattern (image + gradient) */
+  .hero-bg{
+    position:absolute; inset:0;
+    background-image: url("https://cdn.pixabay.com/photo/2016/03/31/20/10/dna-1283706_1280.jpg");
+    background-size:cover;
+    background-position:center;
+    filter:grayscale(.3) contrast(.7) saturate(.6);
+    opacity:.14;
+    transform:scale(1.05);
+    z-index:0;
+  }
+
+  .hero-glow{
+    position:absolute;
+    width:480px;height:480px;border-radius:50%;
+    right:-120px; top:10%;
+    background:radial-gradient(circle at 30% 30%, rgba(0,245,160,0.12), transparent 40%),
+               radial-gradient(circle at 70% 70%, rgba(0,229,255,0.06), transparent 50%);
+    filter:blur(40px);
+    z-index:0;
+    pointer-events:none;
+  }
+
+  .hero-inner{
+    position:relative; z-index:2;
+    max-width:var(--maxw);
+    width:100%;
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:28px;
+    align-items:center;
+    margin:0 auto;
+  }
+
+  .hero-card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:16px;
+    padding:34px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    border:1px solid rgba(0,245,160,0.06);
+    backdrop-filter: blur(6px);
+  }
+
+  .kicker{
+    font-family:Orbitron, sans-serif;
+    color:var(--neon);
+    letter-spacing:1.5px;
+    font-size:0.9rem;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  h1.title{
+    font-family:Orbitron, sans-serif;
+    margin:0 0 6px 0;
+    font-size:2.2rem;
+    color:var(--cy);
+    line-height:1.04;
+    text-shadow: 0 8px 40px rgba(0,229,255,0.04);
+  }
+  p.lead{
+    margin:10px 0 0 0;
+    color:var(--muted);
+    font-size:1rem;
+  }
+  .hero-side{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+    text-align:center;
+  }
+  .hero-side img{
+    width:100%;
+    max-width:360px;
+    border-radius:12px;
+    border:1px solid rgba(0,245,160,0.06);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+  }
+
+  /* ---------- LAYOUT / GRID ---------- */
+  main{ padding-bottom:80px; }
+  .container{
+    max-width:var(--maxw);
+    margin: 28px auto;
+    padding: 0 20px;
+  }
+
+  .section{
+    display:grid;
+    grid-template-columns: 1fr 380px;
+    gap:28px;
+    align-items:start;
+    margin-bottom:34px;
+    opacity:0;
+    transform:translateY(28px);
+    transition: all .7s cubic-bezier(.2,.9,.25,1);
+  }
+  .section.visible{ opacity:1; transform:none; }
+
+  .section.single { grid-template-columns: 1fr; }
+
+  .panel {
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding:22px;
+    border-radius:var(--card-radius);
+    border:1px solid rgba(0,245,160,0.04);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  }
+
+  .aside {
+    position:relative;
+    padding:20px;
+    border-radius:12px;
+    background: linear-gradient(180deg, rgba(0,245,160,0.02), rgba(0,229,255,0.01));
+    border:1px solid rgba(0,245,160,0.04);
+    color:var(--muted);
+  }
+  .aside h4{ color:var(--neon); margin:0 0 8px 0; font-weight:700; }
+  .aside p{ margin:0; color:var(--muted); }
+
+  h2.sec-title{
+    font-family:Orbitron, sans-serif;
+    color:var(--cy);
+    margin:0 0 8px 0;
+    font-size:1.3rem;
+  }
+
+  h3.sub{
+    color:var(--neon);
+    margin-top:10px;
+    font-size:1.03rem;
+  }
+
+  p.lead-2{ color:var(--muted); margin:6px 0 12px 0; }
+
+  ul.clean{ padding-left:18px; margin:8px 0; color:var(--muted); }
+  ol.clean{ padding-left:18px; margin:8px 0; color:var(--muted); }
+
+  /* images */
+  .img-sm{
+    width:100%;
+    max-width:320px;
+    border-radius:10px;
+    display:block;
+    margin:10px auto;
+    transition: transform .35s;
+    border:1px solid rgba(0,245,160,0.06);
+  }
+  .img-sm:hover{ transform:translateY(-6px); }
+
+  .feature{
+    background: linear-gradient(90deg, rgba(0,245,160,0.04), rgba(0,229,255,0.02));
+    padding:18px;
+    border-radius:12px;
+    border:1px solid rgba(0,245,160,0.04);
+    color:var(--muted);
+  }
+
+  /* experiment two-column block */
+  .two-col{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:18px;
+  }
+  .two-col .box{
+    padding:14px;
+    border-radius:10px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));
+    border:1px solid rgba(0,245,160,0.04);
+  }
+  .quote{ font-style:italic; color:var(--neon); margin-top:14px; }
+
+  footer{
+    margin-top:36px;
+    padding:28px 20px;
+    text-align:center;
+    color:var(--muted);
+    font-size:0.95rem;
+  }
+
+  /* Responsive */
+  @media (max-width:980px){
+    .hero-inner{ grid-template-columns: 1fr; }
+    .section{ grid-template-columns: 1fr; padding-top:10px; }
+    .nav{ left:12px; transform:none; top:12px; border-radius:12px; }
+    .img-sm{ max-width:100%; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Navegación principal">
+    <a href="#intro">Inicio</a>
+    <a href="#def">La biotecnología</a>
+    <a href="#impacto">Impacto</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#actividades">Actividades</a>
+    <a href="#historia">Historia</a>
+    <a href="#exp">Experimentación</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-card">
+        <div class="kicker">Biotecnología</div>
+        <h1 class="title">Biotecnología: ciencia, riesgo y oportunidad</h1>
+        <h1 class="title">Autor: Brandon Gil 10-2</h1>
+        <p class="lead">Exploramos cómo la manipulación de la vida en laboratorio transforma la salud, la agricultura y la industria. En este dossier encontrarás historia, experimentos prácticos y reflexiones sobre beneficios y riesgos.</p>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <span style="font-size:.85rem; color:var(--muted); background:rgba(255,255,255,0.02); padding:6px 10px; border-radius:10px;">Vacunas & terapias</span>
+          <span style="font-size:.85rem; color:var(--muted); background:rgba(255,255,255,0.02); padding:6px 10px; border-radius:10px;">Agricultura</span>
+          <span style="font-size:.85rem; color:var(--muted); background:rgba(255,255,255,0.02); padding:6px 10px; border-radius:10px;">Bioprocesos</span>
+        </div>
+      </div>
+
+      <div class="hero-side" aria-hidden="false">
+        <img src="https://cdn.pixabay.com/photo/2016/11/29/09/32/dna-1863388_1280.jpg" alt="Imagen ADN" />
+        <div class="feature">
+          <strong style="color:var(--neon)">Edición:</strong> Biotecnología — Dossier educativo<br>
+          <small style="color:var(--muted)">Formato interactivo · Contenido actualizado</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <div class="container">
+
+      <!-- INTRO -->
+      <section id="intro" class="section single">
+        <div class="panel">
+          <h2 class="sec-title">Introducción</h2>
+          <p class="lead-2">La biotecnología aplica organismos, células o componentes biológicos para desarrollar productos y procesos útiles. Abarca desde fermentaciones tradicionales hasta técnicas modernas de ingeniería genética y biología sintética. Este dossier propone una lectura crítica: comprobar beneficios, reconocer riesgos y aprender a usar estas herramientas de manera responsable.</p>
+        </div>
+      </section>
+
+      <!-- DEFINITION -->
+      <section id="def" class="section">
+        <div class="panel">
+          <h2 class="sec-title">La Biotecnología</h2>
+          <p class="lead-2">Se define como el uso de sistemas biológicos o sus derivados para crear o modificar productos y procesos con aplicaciones prácticas. Es interdisciplinaria: mezcla biología molecular, microbiología, ingeniería, informática y bioética.</p>
+
+          <h3 class="sub">Ámbitos de aplicación</h3>
+          <ul class="clean">
+            <li>Salud: vacunas, terapias génicas, diagnóstico molecular.</li>
+            <li>Agricultura: cultivos resistentes, biopesticidas, mejora genética.</li>
+            <li>Industria: biofermentaciones, bioplásticos, biorremediación.</li>
+          </ul>
+        </div>
+
+        <aside class="aside">
+          <h4>Breve</h4>
+          <p>La biotecnología convierte conocimientos biomoleculares en soluciones reales: mejorar cultivos, producir fármacos o tratar residuos.</p>
+          <img class="img-sm" src="https://cdn.pixabay.com/photo/2017/02/09/22/52/laboratory-2055372_1280.jpg" alt="Laboratorio biotech">
+        </aside>
+      </section>
+
+      <!-- IMPACT -->
+      <section id="impacto" class="section">
+        <div class="panel">
+          <h2 class="sec-title">¿Qué impacta la biotecnología en nuestra vida diaria?</h2>
+          <p class="lead-2">La biotecnología ya forma parte de lo cotidiano: vacunas que previenen enfermedades, insulina producida por microorganismos y alimentos fermentados con perfiles nutricionales mejorados. Sus oportunidades incluyen mejor salud, agricultura más eficiente y procesos industriales más limpios; los retos incluyen aspectos éticos, la seguridad ecológica y la gobernanza tecnológica.</p>
+
+          <h3 class="sub">Oportunidades</h3>
+          <ul class="clean">
+            <li>Vacunas y terapias personalizadas que aumentan efectividad clínica.</li>
+            <li>Mejoras en productividad agrícola frente al cambio climático.</li>
+            <li>Procesos industriales que reducen emisiones y residuos.</li>
+          </ul>
+
+          <h3 class="sub">Riesgos</h3>
+          <ul class="clean">
+            <li>Pérdida de biodiversidad por cultivos monogenéticos o escape de organismos modificados.</li>
+            <li>Problemas éticos y de equidad en acceso a tecnologías.</li>
+            <li>Dependencia tecnológica y brechas entre regiones.</li>
+          </ul>
+        </div>
+
+        <aside class="aside">
+          <h4>Impacto local</h4>
+          <p>En muchas regiones latinoamericanas, la biotecnología impulsa proyectos en agricultura y salud pública, y desarrollo de bioprocesos industriales.</p>
+          <img class="img-sm" src="https://cdn.pixabay.com/photo/2015/05/31/10/55/laboratory-791480_1280.jpg" alt="Investigación biotech">
+        </aside>
+      </section>
+
+      <!-- OBJECTIVES -->
+      <section id="objetivos" class="section">
+        <div class="panel">
+          <h2 class="sec-title">Objetivo del Proyecto</h2>
+          <h3 class="sub">Objetivo general</h3>
+          <p class="lead-2">Analizar el papel de la biotecnología en la salud, la agricultura y la industria, evaluando sus beneficios, riesgos y oportunidades para el desarrollo sostenible.</p>
+
+          <h3 class="sub">Objetivos específicos</h3>
+          <ul class="clean">
+            <li>Identificar aplicaciones biotecnológicas presentes en la vida cotidiana.</li>
+            <li>Comprender principios básicos de técnicas biotecnológicas relevantes.</li>
+            <li>Evaluar impacto socioambiental y económico en la región.</li>
+            <li>Diseñar actividades educativas y un experimento demostrativo.</li>
+          </ul>
+        </div>
+
+        <aside class="aside">
+          <h4>Producto esperado</h4>
+          <p>Informe didáctico + póster digital que muestre un caso práctico aplicado a la comunidad o escuela.</p>
+        </aside>
+      </section>
+
+      <!-- ACTIVITIES -->
+      <section id="actividades">
+  <h2>Actividades</h2>
+  <p><strong>¿Qué alimentos, medicamentos o productos provienen de la biotecnología?</strong></p>
+  <p>Existen múltiples ejemplos presentes en nuestra vida diaria:</p>
+  <ul>
+    <li><strong>Alimentos:</strong> Yogur, queso, pan, cerveza y vino se producen gracias a la fermentación microbiana. También existen cultivos modificados genéticamente, como el maíz y la soja resistentes a plagas.</li>
+    <li><strong>Medicamentos:</strong> La insulina humana sintética, vacunas como la del COVID-19 (ARN mensajero) y antibióticos como la penicilina son productos biotecnológicos.</li>
+    <li><strong>Productos Industriales:</strong> Enzimas para detergentes, bioplásticos y biocombustibles son ejemplos de cómo la biotecnología impulsa la sostenibilidad y reduce la huella ambiental.</li>
+  </ul>
+</section>
+
+      <!-- HISTORY -->
+      <section id="historia" class="section">
+        <div class="panel">
+          <h2 class="sec-title">Historia: de la fermentación al ADN recombinante</h2>
+          <p class="lead-2">La biotecnología nace en la práctica: fermentaciones ancestrales para pan, vino y queso. Luis Pasteur, en el siglo XIX, identificó el papel de los microorganismos en estos procesos y formalizó la microbiología aplicada.</p>
+
+          <p>Siglos después, la genética y la biología molecular permitieron manipular material genético. En 1973, Cohen y Boyer desarrollaron técnicas de ADN recombinante que permitieron insertar genes en bacterias para producir proteínas humanas (insulina, hormonas), marcando el inicio de la biotecnología moderna.</p>
+
+          <p>Desde entonces las herramientas han avanzado: PCR, secuenciación masiva, edición génica (CRISPR) y biología sintética han ampliado las posibilidades —y los debates— en torno a regulación, ética y accesibilidad.</p>
+
+          <div class="quote">“La biotecnología dejó de ser intuición ancestral para convertirse en ingeniería de la vida.”</div>
+        </div>
+
+        <aside class="aside">
+          <h4>Hitos</h4>
+          <ul class="clean">
+            <li>Fermentación ancestral → alimentos y bebidas.</li>
+            <li>Pasteur → microbiología aplicada.</li>
+            <li>1973 → ADN recombinante (Cohen & Boyer).</li>
+            <li>2000s → secuenciación y biotecnología moderna.</li>
+          </ul>
+          <img class="img-sm" src="https://cdn.pixabay.com/photo/2018/03/06/22/34/dna-3207868_1280.jpg" alt="Historia biotech">
+        </aside>
+      </section>
+
+      <!-- EXPERIMENT -->
+      <section id="exp" class="section">
+        <div class="panel">
+          <h2 class="sec-title">Experimentación (Guía práctica)</h2>
+          <p class="lead-2"><strong>Tema:</strong> Observación de fermentación y demostración de actividad microbiana (experimento seguro, didáctico).</p>
+
+          <h3 class="sub">Objetivo</h3>
+          <p>Demostrar cómo los microorganismos (levaduras) transforman azúcares en gas y compuestos volátiles; relacionar la fermentación con aplicaciones en alimentos y bioprocesos.</p>
+
+          <h3 class="sub">Materiales</h3>
+          <ul class="clean">
+            <li>Levadura de panadería (seca), 1 sobre o cucharadita.</li>
+            <li>Azúcar común (sacarosa) y agua tibia.</li>
+            <li>Vaso o probeta transparente, globo pequeño o tapa suelta.</li>
+            <li>Termómetro (opcional), cronómetro y registro de observaciones.</li>
+            <li>Guantes y limpieza del área de trabajo.</li>
+          </ul>
+
+          <div style="margin-top:12px" class="two-col">
+            <div class="box">
+              <h4 style="margin:0 0 8px 0; color:var(--neon)">Procedimiento</h4>
+              <ol class="clean">
+                <li>Disolver 1 cucharadita de azúcar en 100 ml de agua tibia (30–35 °C).</li>
+                <li>Añadir media cucharadita de levadura y mezclar suavemente.</li>
+                <li>Verter la mezcla en el vaso y cubrir con un globo en la boca del vaso o colocar una tapa floja.</li>
+                <li>Observar durante 30–60 minutos: el globo se inflará por el CO₂ producido; registrar tiempos y temperatura.</li>
+                <li>Comparar la fermentación a diferentes temperaturas o con más/menos azúcar (variación opcional).</li>
+              </ol>
+            </div>
+
+            <div class="box">
+              <h4 style="margin:0 0 8px 0; color:var(--neon)">Observaciones y seguridad</h4>
+              <ul class="clean">
+                <li>La producción de gas indica actividad metabólica de la levadura (fermentación alcohólica).</li>
+                <li>Registrar velocidad de reacción, olor y cambios visuales.</li>
+                <li>Trabajo seguro: usar guantes y no ingerir muestras; desechar en el fregadero con abundante agua.</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="sub">Conclusión esperada</h3>
+          <p>La experiencia muestra cómo microorganismos transforman azúcares en productos útiles (CO₂ y alcohol), ilustrando procesos aprovechados por la industria alimentaria y biotecnológica. Relacionar resultados con aplicaciones reales: panadería, producción de bioetanol y bioprocesos industriales.</p>
+        </div>
+
+        <aside class="aside">
+          <h4>Recomendación</h4>
+          <p>Registrar datos en una ficha: volumen inicial, tiempo para inflar el globo, temperatura y observaciones sensoriales (olor, turbidez).</p>
+        </aside>
+      </section>
+
+      <!-- QUESTIONS -->
+      <section id="preguntas" class="section">
+        <div class="panel">
+          <h2 class="sec-title">Preguntas de interés</h2>
+
+          <h3 class="sub">¿La biotecnología es buena o mala?</h3>
+          <p class="lead-2">No es intrínsecamente buena o mala; su impacto depende del diseño, la regulación y el uso. Bien aplicada, salva vidas y mejora sostenibilidad; aplicada sin ética o control, genera riesgos ambientales y sociales.</p>
+
+          <h3 class="sub">¿Qué beneficios y riesgos para la salud, ambiente y economía?</h3>
+          <p><strong>Beneficios:</strong> terapias médicas, alimentos más resistentes, procesos limpios. <strong>Riesgos:</strong> escape de organismos modificados, brechas de acceso, concentración de tecnología en pocas empresas.</p>
+
+          <h3 class="sub">¿Qué ejemplos existen en mi región?</h3>
+          <p class="lead-2">En muchas regiones latinoamericanas: proyectos de mejoramiento de cultivos, producción de biocombustibles, y desarrollo de probióticos y productos fermentados. La industria local combina tradición (fermentaciones) con innovación (bioprocesos industriales).</p>
+        </div>
+
+        <aside class="aside">
+          <h4>Lecturas y fuentes</h4>
+          <p>Textos de introducción a biotecnología, artículos de divulgación y guías de bioseguridad para experimentos escolares.</p>
+        </aside>
+      </section>
+
+      <!-- CONCLUSION -->
+      <section class="section single">
+        <div class="panel">
+          <h2 class="sec-title">Conclusión</h2>
+          <p class="lead-2">La biotecnología es una herramienta poderosa que transforma la salud, la producción de alimentos y la industria. Su desarrollo responsable, regulado y equitativo permitirá aprovechar beneficios mientras se minimizan riesgos sociales y ambientales. La educación y la reflexión ética son claves para tomar decisiones informadas sobre su uso en la comunidad.</p>
+        </div>
+      </section>
+
+    </div> <!-- /container -->
+  </main>
+
+  <footer>
+    © 2025 · Revista Biotecnología · Diseño: Ciencia Futurista • Editado para trabajo educativo
+  </footer>
+
+<script>
+  // Scroll reveal simple
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+
+  sections.forEach(s => observer.observe(s));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('.nav a').forEach(a=>{
+    a.addEventListener('click', e=>{
+      e.preventDefault();
+      const id = a.getAttribute('href');
+      const el = document.querySelector(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+</script>
+
+</body>
+</html>
